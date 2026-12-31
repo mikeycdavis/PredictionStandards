@@ -290,3 +290,22 @@ test("policy --json carries no report-envelope version, and could not honestly c
   assert.ok(!AGGREGATE_PRECEDENCE.includes(document.status), "the two vocabularies must stay disjoint");
   assert.notDeepEqual(validate(document, schema), [], "it must not validate as a report");
 });
+
+// The documented required keys, stated here rather than read back from the schema. The loop above
+// iterates the schema's own `required` lists, so it cannot notice an entry being deleted from them
+// (mutation check at 2a9eb80: dropping the last entry left every test green). ADR 0011 D7 makes
+// removing a documented key a MAJOR change; a deliberate change updates this list in the same edit.
+const DOCUMENTED_REQUIRED = ["schemaVersion", "command", "policy", "asOf", "parameters", "records", "aggregate"];
+const DOCUMENTED_RECORD_REQUIRED = ["file", "parseError", "status"];
+
+test("the schema still requires every documented top-level key — a deleted entry is not silently accepted", () => {
+  for (const key of DOCUMENTED_REQUIRED) {
+    assert.ok(schema.required.includes(key), `the schema no longer requires '${key}'`);
+  }
+});
+
+test("the schema still requires every documented record key — a deleted entry is not silently accepted", () => {
+  for (const key of DOCUMENTED_RECORD_REQUIRED) {
+    assert.ok(schema.$defs.record.required.includes(key), `the record definition no longer requires '${key}'`);
+  }
+});
