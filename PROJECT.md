@@ -11,7 +11,7 @@ Explicitly **not** a machine-learning standard: nothing here evaluates a model. 
 
 ## Standards
 
-Version 1.1.0. 19 standards, 52 rules, 19 prohibitions of which 9 are non-exemptible. Written from
+Version 1.2.0 (see VERSION). 19 standards, 52 rules, 19 prohibitions of which 9 are non-exemptible. Written from
 two committed sources: the domain brief (`artifacts/prompt/original-prompt.md`, standards 1–17) and
 the standards-system requirements (`artifacts/prompt/standards-system-requirements.md`, standard 18).
 
@@ -92,8 +92,8 @@ dependency breaks the build by design.
 
 ## Current state
 
-Version 1.0.0, complete against both source specifications, and **the architecture is frozen as the
-v1.0 baseline.** 47 of 52 rules have a detector; 16 of 19 standards are fully machine-represented.
+Version 1.2.0 (see VERSION and CHANGELOG.md), complete against both source specifications. The v1.0
+architecture was frozen as the baseline and has changed since only as the changelog records. 47 of 52 rules have a detector; 16 of 19 standards are fully machine-represented.
 The four unevaluated rules are the three outcome-bias and lookahead-evaluation rules — which concern
 reasoning about resolved predictions, where no artifact exists to inspect — and
 `integrity.no-manipulation`, which is partly automated. All four are reported `not-evaluated` until
